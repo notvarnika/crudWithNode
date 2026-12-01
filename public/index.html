@@ -1,16 +1,17 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8"> <!-- Character encoding -->
-  <meta name="viewport" content="width=device-width, initial-scale=1"> <!-- Responsive layout -->
-  <title>Page Title</title>
-  <link rel="stylesheet" href="styles.css"> <!-- Optional CSS -->
-</head>
+<html>
 <body>
-  <!-- Page content goes here -->   
-  <h1>Hello World</h1>
-  <p>This is a paragraph.</p>
+    <input type="text" id="filename" placeholder="filename.txt">
+    <button onclick="loadFile()">Read</button>
+    <br><br>
+    <textarea id="box" rows="15" cols="60"></textarea>
 
-  <script src="script.js"></script> <!-- Optional JS -->
+    <script>
+        async function loadFile() {
+            const name = document.getElementById('filename').value;
+            const response = await fetch(`/read?name=${name}`);
+            document.getElementById('box').value = await response.text();
+        }
+    </script>
 </body>
 </html>
